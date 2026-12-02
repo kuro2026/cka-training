@@ -1,13 +1,7 @@
-# Workload Recovery
-
-Repair a Deployment readiness probe.
+# CKA 04: workload recovery
 
 **Time limit: 15 minutes**
 
-Run the following to see the full exam-style task once setup is ready:
+Restore deployment api in cka-lab to 2 available replicas. Keep its image unchanged. Its HTTP readiness check must succeed on port 80.
 
-```bash
-cat /root/cka-training/labs/04/task.txt
-```
-
-You may use the Kubernetes documentation. No hints or solution are provided here. When complete, press **CHECK**. If the step fails, inspect your Kubernetes resources and retry.
+Use the documentation if necessary. Fix the existing resources and click **CHECK** to verify.

@@ -1,13 +1,7 @@
-# Access Delegation
-
-Configure namespace-scoped RBAC.
+# CKA 07: access delegation
 
 **Time limit: 15 minutes**
 
-Run the following to see the full exam-style task once setup is ready:
+Grant user auditor permission to list and get pods in cka-lab only. The user must not read secrets or delete pods. Use namespace-scoped RBAC.
 
-```bash
-cat /root/cka-training/labs/07/task.txt
-```
-
-You may use the Kubernetes documentation. No hints or solution are provided here. When complete, press **CHECK**. If the step fails, inspect your Kubernetes resources and retry.
+Use the documentation if necessary. Fix the existing resources and click **CHECK** to verify.

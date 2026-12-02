@@ -1,13 +1,7 @@
-# Helm Delivery
-
-Create, install, and package a Helm chart.
+# CKA 05: helm delivery
 
 **Time limit: 15 minutes**
 
-Run the following to see the full exam-style task once setup is ready:
+Create a Helm chart at /root/delivery-chart. Install release delivery in cka-lab. Render a Deployment named delivery with 2 replicas using nginx:alpine and a ClusterIP Service named delivery on port 80. Package the chart into /root.
 
-```bash
-cat /root/cka-training/labs/05/task.txt
-```
-
-You may use the Kubernetes documentation. No hints or solution are provided here. When complete, press **CHECK**. If the step fails, inspect your Kubernetes resources and retry.
+Use the documentation if necessary. Fix the existing resources and click **CHECK** to verify.

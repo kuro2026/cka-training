@@ -1,13 +1,7 @@
-# Service Restoration
-
-Fix a service selector and port mapping.
+# CKA 03: service restoration
 
 **Time limit: 15 minutes**
 
-Run the following to see the full exam-style task once setup is ready:
+In namespace cka-lab, restore the web Service so it selects the existing Deployment and forwards TCP port 80 to the application. Do not recreate the Deployment.
 
-```bash
-cat /root/cka-training/labs/03/task.txt
-```
-
-You may use the Kubernetes documentation. No hints or solution are provided here. When complete, press **CHECK**. If the step fails, inspect your Kubernetes resources and retry.
+Use the documentation if necessary. Fix the existing resources and click **CHECK** to verify.

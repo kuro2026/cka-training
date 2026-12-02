@@ -1,13 +1,7 @@
-# Gateway Routing
-
-Create an HTTPRoute with multiple path rules.
+# CKA 08: gateway routing
 
 **Time limit: 15 minutes**
 
-Run the following to see the full exam-style task once setup is ready:
+Create HTTPRoute edge in cka-lab attached to Gateway edge in the same namespace. Route hostname app.example.test, path prefix /api to api:80 and / to web:80. Do not change the Gateway.
 
-```bash
-cat /root/cka-training/labs/08/task.txt
-```
-
-You may use the Kubernetes documentation. No hints or solution are provided here. When complete, press **CHECK**. If the step fails, inspect your Kubernetes resources and retry.
+Use the documentation if necessary. Fix the existing resources and click **CHECK** to verify.

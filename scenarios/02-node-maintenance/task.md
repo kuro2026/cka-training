@@ -1,13 +1,7 @@
-# Node Maintenance
-
-Recover scheduling on a cordoned control-plane node.
+# CKA 02: node maintenance
 
 **Time limit: 15 minutes**
 
-Run the following to see the full exam-style task once setup is ready:
+The control plane must accept ordinary workloads. Restore scheduling on it without removing any taints. Keep existing workloads intact.
 
-```bash
-cat /root/cka-training/labs/02/task.txt
-```
-
-You may use the Kubernetes documentation. No hints or solution are provided here. When complete, press **CHECK**. If the step fails, inspect your Kubernetes resources and retry.
+Use the documentation if necessary. Fix the existing resources and click **CHECK** to verify.
