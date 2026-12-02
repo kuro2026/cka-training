@@ -1,0 +1,1 @@
+Use gateway.networking.k8s.io/v1 HTTPRoute with parentRefs, hostnames, two rules and backendRefs. This lab validates configuration only; no controller or traffic test.

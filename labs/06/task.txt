@@ -1,0 +1,4 @@
+DNS investigation
+Time: 15 minutes
+
+Restore DNS resolution in pod client in cka-lab. It must resolve kubernetes.default.svc.cluster.local using cluster DNS. Preserve the pod name and image.

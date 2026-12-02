@@ -1,0 +1,1 @@
+Use helm create, adjust values and fullnameOverride, helm install and helm package.

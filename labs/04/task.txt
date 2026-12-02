@@ -1,0 +1,4 @@
+Workload recovery
+Time: 15 minutes
+
+Restore deployment api in cka-lab to 2 available replicas. Keep its image unchanged. Its HTTP readiness check must succeed on port 80.

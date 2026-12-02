@@ -1,0 +1,4 @@
+Node maintenance
+Time: 15 minutes
+
+The control plane must accept ordinary workloads. Restore scheduling on it without removing any taints. Keep existing workloads intact.

@@ -1,0 +1,4 @@
+Cluster recovery
+Time: 15 minutes
+
+Restore API access from the control plane using the existing kubeconfig. Preserve all workloads. Ensure the API is reachable and the node is Ready. Do not reset the cluster.

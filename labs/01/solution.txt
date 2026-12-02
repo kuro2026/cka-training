@@ -1,0 +1,1 @@
+Inspect kubeconfig server and compare with /etc/kubernetes/admin.conf. Restore the correct endpoint or copy admin.conf.

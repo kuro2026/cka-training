@@ -1,0 +1,5 @@
+# CKA Training — batch 1
+
+Use only a disposable Kubernetes playground, never production. One lab per fresh session. Clone your repository on the control plane and run `bash lab list`, then `bash lab start 01`, `bash lab check`, and only after attempting, `bash lab solution`. Do not inspect setup/check scripts before attempting. Lab 01 requires kubeadm admin.conf and root; 05 requires Helm; 08 requires Gateway API v1 CRDs already installed and validates manifests only. Other labs require kubectl admin access and image pulls. Start failures require a fresh session. These are standalone terminal labs, not native Killercoda scenario definitions. Checks are partial practice rubrics, not official exam scoring. Scripts syntax checked, not executed against a live cluster.
+
+To publish: create an empty GitHub repository, extract this directory, then `git init`, `git add .`, `git commit -m "Initial CKA labs"`, `git branch -M main`, `git remote add origin YOUR_REPO_URL`, `git push -u origin main`. Clone it in a fresh Killercoda Kubernetes playground.

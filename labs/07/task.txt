@@ -1,0 +1,4 @@
+Access delegation
+Time: 15 minutes
+
+Grant user auditor permission to list and get pods in cka-lab only. The user must not read secrets or delete pods. Use namespace-scoped RBAC.

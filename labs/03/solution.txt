@@ -1,0 +1,1 @@
+Compare Service selector with pod labels and targetPort with nginx listening port. Patch Service.

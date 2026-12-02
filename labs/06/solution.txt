@@ -1,0 +1,1 @@
+Inspect dnsPolicy and /etc/resolv.conf. Recreate pod with ClusterFirst, same image and command.

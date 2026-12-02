@@ -1,0 +1,4 @@
+Service restoration
+Time: 15 minutes
+
+In namespace cka-lab, restore the web Service so it selects the existing Deployment and forwards TCP port 80 to the application. Do not recreate the Deployment.

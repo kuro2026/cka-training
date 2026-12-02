@@ -1,0 +1,9 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+case "${1:-}" in
+list) for d in labs/*; do echo "${d##*/}: $(head -1 "$d/task.txt")"; done;;
+start) id="${2:?lab ID}"; [[ "$id" =~ ^[0-9]{2}$ ]] && test -d "labs/$id"; test ! -f .active || { echo 'Use a fresh disposable cluster for each lab'; exit 1; }; kubectl get ns cka-lab >/dev/null 2>&1 && { echo 'Namespace already exists; use a fresh cluster'; exit 1; }; kubectl create ns cka-lab; echo "$id" > .active; bash "labs/$id/setup.sh"; cat "labs/$id/task.txt";;
+task|check|solution) id=$(cat .active); case "$1" in task) cat "labs/$id/task.txt";; check) bash "labs/$id/check.sh";; solution) cat "labs/$id/solution.txt";; esac;;
+*) echo 'Usage: bash lab list | start 01 | task | check | solution';;
+esac
