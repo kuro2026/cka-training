@@ -1,0 +1,23 @@
+{
+  "title": "CKA 03 | Service Restoration",
+  "description": "Fix a service selector and port mapping.",
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh"
+    },
+    "steps": [
+      {
+        "title": "Solve and verify",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ],
+    "finish": {
+      "text": "finish.md"
+    }
+  },
+  "backend": {
+    "imageid": "kubernetes-kubeadm-1node"
+  }
+}

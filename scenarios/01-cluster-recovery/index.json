@@ -1,14 +1,14 @@
 {
-  "title": "CKA 01 - Cluster Recovery",
-  "description": "Recover Kubernetes API access without resetting the cluster.",
+  "title": "CKA 01 | Cluster Recovery",
+  "description": "Restore Kubernetes API access on the control plane.",
   "details": {
     "intro": {
       "text": "intro.md",
-      "background": "setup.sh"
+      "background": "background.sh"
     },
     "steps": [
       {
-        "title": "Solve the task",
+        "title": "Solve and verify",
         "text": "task.md",
         "verify": "verify.sh"
       }

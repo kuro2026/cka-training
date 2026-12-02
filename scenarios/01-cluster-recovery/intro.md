@@ -1,9 +1,9 @@
-# CKA 01 - Cluster Recovery
+# CKA 01: Cluster Recovery
 
-**Time limit:** 15 minutes.
+**Duration:** 15 minutes · **Level:** Exam-style practice
 
-Control-plane troubleshooting. Restore API access using the existing kubeconfig.
+This is a disposable Kubernetes environment. A setup script creates the scenario automatically. Wait until the initialization status says **READY** before attempting the task.
 
-This is an isolated disposable Kubernetes environment. The setup script initializes a broken exercise state before you start. Do not use this script in production. Review the concept with your instructor before attempting the exercise.
+We follow this learning method: concept explanation, guided practice, then an independent exam-style exercise without hints. Do not inspect the setup scripts or solutions during your attempt.
 
-**Use the CHECK button after resolving the task.** The validator tests the final state, not the command history. Partial scoring is available from the terminal command `/root/cka-training/lab check` once initialization completes.
+**Infrastructure requirements:** Kubernetes kubeadm playground.
