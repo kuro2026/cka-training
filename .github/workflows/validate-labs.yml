@@ -1,0 +1,42 @@
+name: Validate CKA training assets
+on:
+  pull_request:
+  push:
+    branches: [main, feat/cka-advanced-batch-2]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Bash syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          while IFS= read -r -d '' file; do
+            bash -n "$file"
+          done < <(find labs scenarios -type f -name '*.sh' -print0)
+          bash -n lab
+      - name: Validate native scenario manifests and targets
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          scenarios=sorted(Path("scenarios").glob("[0-9][0-9]-*"))
+          labs=sorted(Path("labs").glob("[0-9][0-9]"))
+          assert len(scenarios)==20 and len(labs)==20, (len(scenarios),len(labs))
+          for p in scenarios:
+              x=json.loads((p/"index.json").read_text())
+              d=x["details"]
+              assert d["intro"]["text"]=="intro.md"
+              assert d["intro"]["background"]=="background.sh"
+              assert d["steps"][0]["text"]=="task.md"
+              assert d["steps"][0]["verify"]=="verify.sh"
+              assert (p/"task.md").exists()
+              assert (p/"task.md").read_text().count("**")>=2
+              for fn in ("background.sh","verify.sh","intro.md","finish.md"):
+                  assert (p/fn).exists(), (p,fn)
+              i=p.name[:2]
+              for fn in ("setup.sh","check.sh","task.txt","solution.txt"):
+                  assert (Path("labs")/i/fn).exists(), (i,fn)
+          print("Validated 20 native scenarios and 20 lab sets")
+          PY

@@ -8,7 +8,7 @@ check() {
 }
 
 check "Original quota preserved" 'test "$(kubectl get resourcequota workload-budget -n cka-lab -o jsonpath="{.metadata.uid}")" = "$(cat /root/.cka-12-quota-uid)"'
-check "Quota limits unchanged" 'test "$(kubectl get resourcequota workload-budget -n cka-lab -o jsonpath="{.spec.hard.requests\\.cpu}")" = 400m && test "$(kubectl get resourcequota workload-budget -n cka-lab -o jsonpath="{.spec.hard.pods}")" = 2'
+check "Quota limits unchanged" 'kubectl get resourcequota workload-budget -n cka-lab -o json | python3 -c "import json,sys; h=json.load(sys.stdin)[\"spec\"][\"hard\"]; assert h.get(\"requests.cpu\")==\"400m\" and h.get(\"pods\")==\"2\""'
 check "Two available replicas" 'test "$(kubectl get deploy frontend -n cka-lab -o jsonpath="{.status.availableReplicas}")" = 2'
 check "Image preserved" 'test "$(kubectl get deploy frontend -n cka-lab -o jsonpath="{.spec.template.spec.containers[0].image}")" = nginx:alpine'
 check "Requests corrected" 'kubectl get deployment frontend -n cka-lab -o json | python3 -c "import json,sys; r=json.load(sys.stdin)[\"spec\"][\"template\"][\"spec\"][\"containers\"][0][\"resources\"][\"requests\"]; assert r[\"cpu\"]==\"150m\" and r[\"memory\"]==\"128Mi\""'
