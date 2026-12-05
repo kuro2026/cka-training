@@ -2,7 +2,7 @@ name: Validate CKA training assets
 on:
   pull_request:
   push:
-    branches: [main, feat/cka-advanced-batch-2]
+    branches: [main, feat/cka-extreme-batch-3]
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -23,7 +23,7 @@ jobs:
           from pathlib import Path
           scenarios=sorted(Path("scenarios").glob("[0-9][0-9]-*"))
           labs=sorted(Path("labs").glob("[0-9][0-9]"))
-          assert len(scenarios)==20 and len(labs)==20, (len(scenarios),len(labs))
+          assert len(scenarios)==24 and len(labs)==24, (len(scenarios),len(labs))
           for p in scenarios:
               x=json.loads((p/"index.json").read_text())
               d=x["details"]
@@ -38,5 +38,5 @@ jobs:
               i=p.name[:2]
               for fn in ("setup.sh","check.sh","task.txt","solution.txt"):
                   assert (Path("labs")/i/fn).exists(), (i,fn)
-          print("Validated 20 native scenarios and 20 lab sets")
+          print("Validated 24 native scenarios and 24 lab sets")
           PY

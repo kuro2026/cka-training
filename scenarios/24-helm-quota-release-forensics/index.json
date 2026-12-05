@@ -1,0 +1,23 @@
+{
+  "title": "CKA 24 | Helm Release, Quota and Template Forensics",
+  "description": "Extreme original CKA multi-layer incident: Helm Release, Quota and Template Forensics.",
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh"
+    },
+    "steps": [
+      {
+        "title": "Solve and verify",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ],
+    "finish": {
+      "text": "finish.md"
+    }
+  },
+  "backend": {
+    "imageid": "kubernetes-kubeadm-1node"
+  }
+}
