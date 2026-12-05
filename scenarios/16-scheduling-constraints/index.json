@@ -1,0 +1,23 @@
+{
+  "title": "CKA 16 | Scheduling Constraints and Node Affinity",
+  "description": "Advanced CKA practice: Scheduling Constraints and Node Affinity.",
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh"
+    },
+    "steps": [
+      {
+        "title": "Solve and verify",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ],
+    "finish": {
+      "text": "finish.md"
+    }
+  },
+  "backend": {
+    "imageid": "kubernetes-kubeadm-1node"
+  }
+}

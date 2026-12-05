@@ -1,0 +1,23 @@
+{
+  "title": "CKA 11 | RBAC Least Privilege in Two Namespaces",
+  "description": "Advanced lab: RBAC Least Privilege in Two Namespaces.",
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh"
+    },
+    "steps": [
+      {
+        "title": "Solve and verify",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ],
+    "finish": {
+      "text": "finish.md"
+    }
+  },
+  "backend": {
+    "imageid": "kubernetes-kubeadm-1node"
+  }
+}

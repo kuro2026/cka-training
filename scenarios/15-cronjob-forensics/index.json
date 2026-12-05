@@ -1,0 +1,23 @@
+{
+  "title": "CKA 15 | CronJob Forensics",
+  "description": "Advanced CKA practice: CronJob Forensics.",
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh"
+    },
+    "steps": [
+      {
+        "title": "Solve and verify",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ],
+    "finish": {
+      "text": "finish.md"
+    }
+  },
+  "backend": {
+    "imageid": "kubernetes-kubeadm-1node"
+  }
+}

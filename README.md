@@ -1,5 +1,20 @@
-# CKA Training — batch 1
+# CKA Training — 20 original labs
 
-Use only a disposable Kubernetes playground, never production. One lab per fresh session. Clone your repository on the control plane and run `bash lab list`, then `bash lab start 01`, `bash lab check`, and only after attempting, `bash lab solution`. Do not inspect setup/check scripts before attempting. Lab 01 requires kubeadm admin.conf and root; 05 requires Helm; 08 requires Gateway API v1 CRDs already installed and validates manifests only. Other labs require kubectl admin access and image pulls. Start failures require a fresh session. These are standalone terminal labs, not native Killercoda scenario definitions. Checks are partial practice rubrics, not official exam scoring. Scripts syntax checked, not executed against a live cluster.
+**Batch 1:** labs 01–08 (foundation; untouched scripts and setup, improved highlighted scenario instructions).
 
-To publish: create an empty GitHub repository, extract this directory, then `git init`, `git add .`, `git commit -m "Initial CKA labs"`, `git branch -M main`, `git remote add origin YOUR_REPO_URL`, `git push -u origin main`. Clone it in a fresh Killercoda Kubernetes playground.
+**Batch 2:** labs 09–20 (advanced multi-fault troubleshooting, storage, RBAC, quotas, Helm, Gateway API, CronJobs, node affinity, static Pod kube-scheduler, DNS, NetworkPolicy and Kustomize).
+
+Use only **disposable** Kubernetes environments, never production. Open a native Killercoda scenario under `scenarios/`, one per fresh cluster. Or clone the repo on a fresh kubeadm playground and use:
+
+```bash
+bash lab list
+bash lab start 09
+bash lab check
+# Only after attempting: bash lab solution
+```
+
+Every lab includes `setup.sh`, `check.sh`, `task.txt`, and `solution.txt`. The native scenario shows a Markdown task with **bold resource names, namespaces, ports, values and restrictions**. No solution clues appear in task text. Checks are practice rubrics only, not official exam grading.
+
+**Order recommended:** 09, 10, 11, 12, 13, 14, 15, 16, 18, 20, 19, then 17. The static scheduler recovery (17) deliberately stops a control-plane component and requires a kubeadm single-node environment. An emergency copy of the scheduler manifest is created at `/root/cka-scheduler-original.yaml`; restoration instruction is in `labs/17/solution.txt`. Run 17 only in a fresh disposable session.
+
+**Prerequisites:** kubectl admin access, Python 3 for grading, required image pulls. Helm CLI for 05/13. Gateway API CRDs for 08/14; **no Gateway controller is installed**, so those labs check HTTPRoute spec and cannot verify forwarding. NetworkPolicy 19 checks API spec; enforcement depends on CNI support. Tests have not been fully executed in a live Killercoda cluster and may need environment adjustments. Bash/setup and check scripts should be verified in a disposable session before treating CHECK as authoritative.

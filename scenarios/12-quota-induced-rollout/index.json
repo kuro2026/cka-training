@@ -1,0 +1,23 @@
+{
+  "title": "CKA 12 | Quota-Induced Rollout Failure",
+  "description": "Advanced lab: Quota-Induced Rollout Failure.",
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh"
+    },
+    "steps": [
+      {
+        "title": "Solve and verify",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ],
+    "finish": {
+      "text": "finish.md"
+    }
+  },
+  "backend": {
+    "imageid": "kubernetes-kubeadm-1node"
+  }
+}

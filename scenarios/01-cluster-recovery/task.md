@@ -2,6 +2,6 @@
 
 **Time limit: 15 minutes**
 
-Restore API access from the control plane using the existing kubeconfig. Preserve all workloads. Ensure the API is reachable and the node is Ready. Do not reset the cluster.
+Restore **API access** from the **control plane** using the **existing kubeconfig**. Preserve **all workloads**. Confirm the API responds and the node is **Ready**. **Do not reset the cluster.**
 
-Use the documentation if necessary. Fix the existing resources and click **CHECK** to verify.
+Use Kubernetes documentation if necessary. Click **CHECK** to verify.

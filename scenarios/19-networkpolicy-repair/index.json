@@ -1,0 +1,23 @@
+{
+  "title": "CKA 19 | NetworkPolicy Ingress Isolation",
+  "description": "Advanced CKA practice: NetworkPolicy Ingress Isolation.",
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh"
+    },
+    "steps": [
+      {
+        "title": "Solve and verify",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ],
+    "finish": {
+      "text": "finish.md"
+    }
+  },
+  "backend": {
+    "imageid": "kubernetes-kubeadm-1node"
+  }
+}

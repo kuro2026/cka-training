@@ -2,6 +2,6 @@
 
 **Time limit: 15 minutes**
 
-Restore DNS resolution in pod client in cka-lab. It must resolve kubernetes.default.svc.cluster.local using cluster DNS. Preserve the pod name and image.
+Restore DNS resolution from Pod **`client`** in namespace **`cka-lab`**. It must resolve **`kubernetes.default.svc.cluster.local`** using **cluster DNS**. Preserve the **Pod name** and **container image**.
 
-Use the documentation if necessary. Fix the existing resources and click **CHECK** to verify.
+Use Kubernetes documentation if necessary. Click **CHECK** to verify.

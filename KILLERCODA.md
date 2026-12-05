@@ -1,18 +1,16 @@
-# Killercoda native publication
+# Killercoda native CKA publication
 
-This repository contains eight original CKA practice labs (`labs/`) and eight native Killercoda wrappers (`scenarios/`).
+There are **20** original labs in `labs/` and 20 native scenarios in `scenarios/`.
 
-## Publish
-1. Merge `feat/killercoda-native` into `main`.
-2. In https://killercoda.com/creators/get-started add GitHub repository `kuro2026/cka-training` and branch `main`.
-3. Follow all registration steps Killercoda presents, including any GitHub authorization or webhook requirements.
-4. The `scenarios/` directory contains the eight scenarios. Start one, wait for initialization, complete the task, and click CHECK.
+## Publishing
 
-## Implementation
-- Every scenario uses the official kubeadm single-node environment and clones `main` into `/root/cka-training`.
-- Its background script initializes the matching original lab.
-- Scenario 05 installs the Helm CLI if missing using the official Helm install script.
-- Scenario 08 installs Gateway API v1 CRDs if missing. It does not install a Gateway controller and checks only the HTTPRoute specification.
-- Each verifier delegates to the original `labs/ID/check.sh`, which uses a limited practice rubric. The 01 validator checks the student's repaired kubeconfig.
-- **Live runtime execution has not been verified** in the Killercoda service. Creator must launch and inspect all eight scenarios and their CHECK results.
-- Use disposable lab environments only.
+In https://killercoda.com/creators/get-started connect GitHub repository `kuro2026/cka-training` on branch `main`. The native scenarios are under `scenarios/`; after merging to main, refresh the creator listing as necessary. Each native background task clones main, runs `bash lab start XX`, and sets a readiness flag. CHECK delegates to the corresponding `labs/XX/check.sh`.
+
+## Operational notes
+
+- One new disposable `kubernetes-kubeadm-1node` session **per lab**; all 20 setups assume a fresh namespace and some labs modify cluster resources.
+- Scenario 13 installs Helm CLI if it is absent; 14 installs Gateway API v1 CRDs if necessary. The corresponding earlier scenarios 05 and 08 use similar preparation.
+- Scenarios 08 and 14 have no Gateway controller; route forwarding is **not** tested. Scenario 19's NetworkPolicy check is structural (CNI enforcement not assumed).
+- Scenario 17 intentionally breaks the scheduler static Pod on the playground only. The original manifest is backed up to `/root/cka-scheduler-original.yaml` before changes. Never run this on a real cluster.
+- Scenario 18 intentionally modifies the `kube-dns` Service selector, disrupting DNS in that disposable session until fixed.
+- The runtime has **not been exhaustively live-tested** on Killercoda. A PASS means checks passed for that environment, not an official CKA assessment.
