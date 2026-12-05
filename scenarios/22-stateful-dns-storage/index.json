@@ -1,0 +1,23 @@
+{
+  "title": "CKA 22 | Stateful Storage and DNS Recovery",
+  "description": "Extreme original CKA multi-layer incident: Stateful Storage and DNS Recovery.",
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh"
+    },
+    "steps": [
+      {
+        "title": "Solve and verify",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ],
+    "finish": {
+      "text": "finish.md"
+    }
+  },
+  "backend": {
+    "imageid": "kubernetes-kubeadm-1node"
+  }
+}

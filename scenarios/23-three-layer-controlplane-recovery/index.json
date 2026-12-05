@@ -1,0 +1,23 @@
+{
+  "title": "CKA 23 | Three-Layer Control Plane and Traffic Recovery",
+  "description": "Extreme original CKA multi-layer incident: Three-Layer Control Plane and Traffic Recovery.",
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh"
+    },
+    "steps": [
+      {
+        "title": "Solve and verify",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ],
+    "finish": {
+      "text": "finish.md"
+    }
+  },
+  "backend": {
+    "imageid": "kubernetes-kubeadm-1node"
+  }
+}

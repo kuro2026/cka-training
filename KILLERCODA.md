@@ -1,16 +1,11 @@
-# Killercoda native CKA publication
+# Killercoda native CKA labs — 24 scenarios
 
-There are **20** original labs in `labs/` and 20 native scenarios in `scenarios/`.
+This repository hosts 24 original Kubernetes training scenarios under `scenarios/` and their matching scripts under `labs/`.
 
-## Publishing
+1. Connect `kuro2026/cka-training` branch `main` in the Killercoda creator portal (https://killercoda.com/creators/get-started).
+2. Each native scenario background script clones main, initializes its own lab, and records ready/failed state.
+3. The CHECK step delegates to the matching `labs/ID/check.sh`.
 
-In https://killercoda.com/creators/get-started connect GitHub repository `kuro2026/cka-training` on branch `main`. The native scenarios are under `scenarios/`; after merging to main, refresh the creator listing as necessary. Each native background task clones main, runs `bash lab start XX`, and sets a readiness flag. CHECK delegates to the corresponding `labs/XX/check.sh`.
+**Always use a new disposable `kubernetes-kubeadm-1node` session per scenario.** They are independent and can modify cluster resources. Labs 17 and 23 deliberately break kube-scheduler static Pods; their setup files preserve a recovery backup of the original manifest. Lab 18 changes kube-dns Service selector. Labs 08/14 check Gateway API route specs only, because there is no Gateway controller. NetworkPolicy enforcement depends on CNI; 19/21 check desired policy configuration, not guaranteed isolation. Helm 05/13/24 require the CLI, installed by native scenario setup when absent.
 
-## Operational notes
-
-- One new disposable `kubernetes-kubeadm-1node` session **per lab**; all 20 setups assume a fresh namespace and some labs modify cluster resources.
-- Scenario 13 installs Helm CLI if it is absent; 14 installs Gateway API v1 CRDs if necessary. The corresponding earlier scenarios 05 and 08 use similar preparation.
-- Scenarios 08 and 14 have no Gateway controller; route forwarding is **not** tested. Scenario 19's NetworkPolicy check is structural (CNI enforcement not assumed).
-- Scenario 17 intentionally breaks the scheduler static Pod on the playground only. The original manifest is backed up to `/root/cka-scheduler-original.yaml` before changes. Never run this on a real cluster.
-- Scenario 18 intentionally modifies the `kube-dns` Service selector, disrupting DNS in that disposable session until fixed.
-- The runtime has **not been exhaustively live-tested** on Killercoda. A PASS means checks passed for that environment, not an official CKA assessment.
+All task descriptions highlight names, namespaces, images, ports, resource constraints, and preservation conditions in bold. Checks are practice rubrics. **Runtime execution of new scenarios has not yet been fully validated on Killercoda.**
