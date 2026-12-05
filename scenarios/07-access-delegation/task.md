@@ -2,6 +2,6 @@
 
 **Time limit: 15 minutes**
 
-Grant user auditor permission to list and get pods in cka-lab only. The user must not read secrets or delete pods. Use namespace-scoped RBAC.
+Grant user **`auditor`** permission to **`get`** and **`list`** **Pods** only in namespace **`cka-lab`**. The user must **not** read **Secrets** or **delete Pods**. Use **namespace-scoped RBAC**.
 
-Use the documentation if necessary. Fix the existing resources and click **CHECK** to verify.
+Use Kubernetes documentation if necessary. Click **CHECK** to verify.

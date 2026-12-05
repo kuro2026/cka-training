@@ -2,6 +2,6 @@
 
 **Time limit: 15 minutes**
 
-The control plane must accept ordinary workloads. Restore scheduling on it without removing any taints. Keep existing workloads intact.
+Restore **scheduling** on the **control-plane node**, without removing **any taints** or replacing existing workloads. Diagnose the scheduling restriction before changing anything.
 
-Use the documentation if necessary. Fix the existing resources and click **CHECK** to verify.
+Use Kubernetes documentation if necessary. Click **CHECK** to verify.

@@ -2,6 +2,6 @@
 
 **Time limit: 15 minutes**
 
-Create HTTPRoute edge in cka-lab attached to Gateway edge in the same namespace. Route hostname app.example.test, path prefix /api to api:80 and / to web:80. Do not change the Gateway.
+Create HTTPRoute **`edge`** in namespace **`cka-lab`** and attach it to Gateway **`edge`** in the same namespace. Match hostname **`app.example.test`** and route path prefix **`/api`** to Service **`api:80`**, and prefix **`/`** to Service **`web:80`**. **Do not modify the Gateway.**
 
-Use the documentation if necessary. Fix the existing resources and click **CHECK** to verify.
+Use Kubernetes documentation if necessary. Click **CHECK** to verify.

@@ -1,0 +1,23 @@
+{
+  "title": "CKA 13 | Helm Release Repair Under Pressure",
+  "description": "Advanced lab: Helm Release Repair Under Pressure.",
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh"
+    },
+    "steps": [
+      {
+        "title": "Solve and verify",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ],
+    "finish": {
+      "text": "finish.md"
+    }
+  },
+  "backend": {
+    "imageid": "kubernetes-kubeadm-1node"
+  }
+}
