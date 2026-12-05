@@ -1,0 +1,23 @@
+{
+  "title": "CKA 17 | Scheduler Static Pod Recovery",
+  "description": "Advanced CKA practice: Scheduler Static Pod Recovery.",
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh"
+    },
+    "steps": [
+      {
+        "title": "Solve and verify",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ],
+    "finish": {
+      "text": "finish.md"
+    }
+  },
+  "backend": {
+    "imageid": "kubernetes-kubeadm-1node"
+  }
+}

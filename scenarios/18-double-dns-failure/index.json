@@ -1,0 +1,23 @@
+{
+  "title": "CKA 18 | DNS Double Failure: Client and Service",
+  "description": "Advanced CKA practice: DNS Double Failure: Client and Service.",
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh"
+    },
+    "steps": [
+      {
+        "title": "Solve and verify",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ],
+    "finish": {
+      "text": "finish.md"
+    }
+  },
+  "backend": {
+    "imageid": "kubernetes-kubeadm-1node"
+  }
+}
