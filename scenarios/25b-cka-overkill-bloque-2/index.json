@@ -1,0 +1,32 @@
+{
+  "title": "CKA Overkill | Bloque 2 | 06-09",
+  "description": "4 casos, 25 puntos, 47 minutos; troubleshooting multicapas",
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh"
+    },
+    "steps": [
+      {
+        "title": "Resolver y verificar",
+        "text": "task.md",
+        "verify": "verify.sh"
+      }
+    ],
+    "finish": {
+      "text": "finish.md"
+    },
+    "assets": {
+      "host01": [
+        {
+          "file": "runtime.tar.gz.b64",
+          "target": "/root/",
+          "chmod": "+w"
+        }
+      ]
+    }
+  },
+  "backend": {
+    "imageid": "kubernetes-kubeadm-1node"
+  }
+}
