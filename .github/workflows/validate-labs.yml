@@ -21,7 +21,7 @@ jobs:
           python3 - <<'PY'
           import json
           from pathlib import Path
-          scenarios=sorted(Path("scenarios").glob("[0-9][0-9]-*"))
+          scenarios=sorted(p for p in Path("scenarios").glob("[0-9][0-9]-*") if int(p.name[:2]) <= 24)
           labs=sorted(Path("labs").glob("[0-9][0-9]"))
           assert len(scenarios)==24 and len(labs)==24, (len(scenarios),len(labs))
           for p in scenarios:
@@ -39,4 +39,20 @@ jobs:
               for fn in ("setup.sh","check.sh","task.txt","solution.txt"):
                   assert (Path("labs")/i/fn).exists(), (i,fn)
           print("Validated 24 native scenarios and 24 lab sets")
+          overkill=sorted(p for p in Path("scenarios").iterdir() if p.is_dir() and p.name.startswith(("25-","25a-","25b-","25c-","25d-")))
+          assert len(overkill)==5, [p.name for p in overkill]
+          for p in overkill:
+              x=json.loads((p/"index.json").read_text())
+              d=x["details"]
+              assert d["intro"]["text"]=="intro.md"
+              assert d["intro"]["background"]=="background.sh"
+              assert d["steps"][0]["text"]=="task.md"
+              assert d["steps"][0]["verify"]=="verify.sh"
+              assert d["assets"]["host01"][0]["file"]=="runtime.tar.gz.b64"
+              assert x["backend"]["imageid"]=="kubernetes-kubeadm-1node"
+              assert (p/"task.md").read_text().count("**")>=2
+              for fn in ("background.sh","verify.sh","intro.md","finish.md","assets/runtime.tar.gz.b64"):
+                  assert (p/fn).exists(), (p,fn)
+              assert (p/"assets/runtime.tar.gz.b64").stat().st_size>1000
+          print("Validated 5 CKA Overkill scenarios")
           PY
