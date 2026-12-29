@@ -1,45 +1,42 @@
-# CKA OVERKILL — BLOQUE 14–17
+# CKA OVERKILL — BLOCK 4 · QUESTIONS 14–17
 
-**4 incidentes · 23 puntos · ~42 minutos**.
+**4 practical tasks · 23 points · 42-minute suggested time**
 
-Antes de empezar: `cat /tmp/cka-overkill-state` tiene que indicar `READY`. En caso de error revisá `/tmp/cka-overkill-setup.log`.
+## General instructions
 
-**Reglas:** se permite consultar documentación oficial, `kubectl`, `helm`, `kubeadm`, logs y herramientas Linux; NO `kubeadm reset`, NO alterar etcd/kube-apiserver, NO borrar namespaces, NO desactivar admission, NO cambiar las cuotas, NO destruir datos persistentes.
+Run `cat /tmp/cka-overkill-state` on `controlplane`; the output must be `READY`. If setup fails, inspect `/tmp/cka-overkill-setup.log`.
 
-Las fallas son intencionales e independientes. Podés resolver las preguntas en cualquier orden, excepto el incidente 17, que se activa al final.
+The cluster is deliberately misconfigured and is **disposable**. You may consult official Kubernetes documentation, `kubectl`, `helm`, `kubeadm`, and Linux diagnostic tools.
 
----
+**Restrictions for all tasks:** Do not use `kubeadm reset`, change etcd or kube-apiserver, delete namespaces, bypass admission control, modify resource quotas, or destroy persistent data. Additional restrictions are specified per task.
 
-## 14 — HPA, recursos y disrupciones · 5 puntos · 8 min
-
-- **Namespace:** `overkill-autoscale`. Deployment `scale-web`, HPA `scale-web`, PDB `scale-budget`.
-- Cada contenedor requiere requests exactos **`cpu: 100m`** y **`memory: 64Mi`**.
-- HPA autoscaling/v2: **minReplicas 2**, **maxReplicas 4**, **CPU 60%**.
-- PDB **`minAvailable: 2`**. No instales un servidor de métricas artificial si no está disponible: verificá configuración sin afirmar escalado real.
-
-## 15 — CronJob, suspensión y ejecución manual · 4 puntos · 7 min
-
-- **Namespace:** `overkill-batch`. CronJob `snapshot`.
-- Schedule **`*/5 * * * *`**, **`suspend: false`**, **`concurrencyPolicy: Forbid`**, **`successfulJobsHistoryLimit: 2`**.
-- Imagen **`busybox:1.36`**, marcador en la salida **`SNAPSHOT_OVERKILL_OK`**.
-- Creá Job manual **`snapshot-manual`** a partir del CronJob; debe estar **Complete** y sus logs deben contener el marcador. No borres el CronJob.
-
-## 16 — CRD y validación de Custom Resources · 6 puntos · 12 min
-
-- **Namespace:** `overkill-crd`. Archivo `/root/cka-overkill-17/fixtures/widgets-crd.yaml`.
-- Repará CRD **`widgets.ops.overkill.test`**, grupo **`ops.overkill.test`**, versión **`v1`**, kind **`Widget`**, recurso namespaced **`widgets`**.
-- El esquema requiere `spec.replicas` integer mínimo 1 y `spec.image` string obligatorio.
-- Creá Widget **`blue-widget`** con réplicas 2 e imagen `nginx:alpine`. Un Widget con réplicas 0 debe ser rechazado por la validación del API Server. No borres CRD.
-
-## 17 — Emergencia del control plane: scheduler static Pod · 8 puntos · 15 min
-
-- **SOLO AL TERMINAR LAS DEMÁS TAREAS**: ejecutá una vez `bash /root/cka-overkill-17/activar-17-controlplane.sh`.
-- Restaurá el **`kube-scheduler` static Pod** existente; debe estar Ready y poder asignar nuevos Pods.
-- No uses `kubeadm reset`, no modifiques etcd ni kube-apiserver, ni borres el scheduler.
-- Inspeccioná `/etc/kubernetes/manifests/kube-scheduler.yaml`, logs y runtime. Backup en `/root/cka-overkill-17/backup/kube-scheduler.yaml.original`.
-- Una vez recuperado, creá Pod **`scheduler-canary`** en `overkill-controlplane`, imagen `nginx:alpine`, estado **Running**.
+Tasks can be solved in any order except **Task 17, which must be activated last**. This is a practice evaluation, not an official CKA exam.
 
 ---
 
-Progreso local: `python3 /root/cka-overkill-17/check.py`.
-El botón CHECK de este escenario verifica solamente las preguntas del bloque.
+## 14 — HPA resource requests and PDB · 5 points · 8 min
+
+In `overkill-autoscale`, repair Deployment `scale-web`, HorizontalPodAutoscaler `scale-web`, and PodDisruptionBudget `scale-budget`. Each application container must request exactly **100m CPU** and **64Mi memory**. Configure HPA `autoscaling/v2` with **minReplicas 2**, **maxReplicas 4**, and CPU utilization target **60%**. PDB must specify `minAvailable: 2`. Do not install a metrics server solely for this task; if metrics are unavailable, verify configuration rather than runtime scaling.
+
+---
+
+## 15 — CronJob scheduling and manual Job · 4 points · 7 min
+
+In `overkill-batch`, repair CronJob `snapshot` with schedule `*/5 * * * *`, `suspend: false`, `concurrencyPolicy: Forbid`, and `successfulJobsHistoryLimit: 2`. The Job template must use `busybox:1.36` and print `SNAPSHOT_OVERKILL_OK`. Create manual Job `snapshot-manual` from the CronJob. It must reach condition **Complete** and emit the marker in its logs. Do not delete the CronJob.
+
+---
+
+## 16 — CRD schema and custom resource validation · 6 points · 12 min
+
+Repair CRD `widgets.ops.overkill.test` using `/root/cka-overkill-17/fixtures/widgets-crd.yaml`. Preserve group `ops.overkill.test`, version `v1`, kind `Widget`, plural `widgets`, and namespaced scope. The schema must require `spec.replicas` as integer minimum **1** and `spec.image` as a string. Create Widget `blue-widget` in `overkill-crd`, with replicas **2** and image `nginx:alpine`. The Kubernetes API must reject a Widget specifying `spec.replicas: 0`. Do not delete the CRD.
+
+---
+
+## 17 — kube-scheduler static Pod recovery · 8 points · 15 min
+
+**Perform this task LAST.** After finishing all other questions, execute **once** on `controlplane`: `bash /root/cka-overkill-17/activar-17-controlplane.sh`. Recover the existing kube-scheduler static Pod; it must be healthy and able to schedule new Pods. Then create Pod `scheduler-canary` in `overkill-controlplane` with image `nginx:alpine` and status **Running**. Relevant diagnostic paths: `/etc/kubernetes/manifests/kube-scheduler.yaml` and backup `/root/cka-overkill-17/backup/kube-scheduler.yaml.original`. Use the scheduler logs and runtime as needed. Do not reset kubeadm, alter etcd or kube-apiserver, or delete the scheduler component.
+
+---
+
+Progress: `python3 /root/cka-overkill-17/check.py`.
+The Killercoda **CHECK** button verifies only Tasks 14–17.

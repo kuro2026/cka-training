@@ -1,6 +1,6 @@
 {
-  "title": "CKA Overkill | Bloque 4 | 14-17",
-  "description": "4 casos, 23 puntos, 42 minutos; troubleshooting multicapas",
+  "title": "CKA Overkill | Block 4 | 14-17",
+  "description": "4 tasks, 23 points, 42 minutes; multi-layer Kubernetes troubleshooting",
   "details": {
     "intro": {
       "text": "intro.md",

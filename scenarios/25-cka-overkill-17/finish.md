@@ -1,4 +1,11 @@
-# Finalizado: Simulacro completo
+# Full Exam Simulation — Practice Complete
 
-Revisá tu resultado con `python3 /root/cka-overkill-17/check.py`.
-Este simulacro es entrenamiento, no evaluación oficial del CKA.
+Run the local progress report:
+
+```bash
+python3 /root/cka-overkill-17/check.py
+```
+
+The Killercoda **CHECK** button evaluates all 17 tasks. Review any failed requirement before ending the disposable session.
+
+This simulation is a practice resource, not an official CKA examination.

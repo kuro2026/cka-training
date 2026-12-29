@@ -17,6 +17,9 @@ if ! command -v helm >/dev/null 2>&1; then
 fi
 [ -s /root/runtime.tar.gz.b64 ]
 base64 -d /root/runtime.tar.gz.b64 | tar -xz -C /root
+# Keep the on-node exam brief in English and consistent with Killercoda tasks.
+# This download is optional: setup still works without GitHub connectivity.
+curl -fsSL --connect-timeout 5 --max-time 20 'https://raw.githubusercontent.com/kuro2026/cka-training/main/scenarios/25-cka-overkill-17/task.md' -o /tmp/cka-overkill-exam.en.md && mv /tmp/cka-overkill-exam.en.md /root/cka-overkill-17/EXAMEN.md || true
 if ! kubectl get crd httproutes.gateway.networking.k8s.io >/dev/null 2>&1; then
   kubectl apply -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.4.0/standard-install.yaml >/tmp/cka-overkill-gateway-crds.log 2>&1 || true
 fi

@@ -1,4 +1,11 @@
-# Finalizado: Bloque 3
+# Block 3 — Practice Complete
 
-Revisá tu resultado con `python3 /root/cka-overkill-17/check.py`.
-Este simulacro es entrenamiento, no evaluación oficial del CKA.
+Run the local progress report:
+
+```bash
+python3 /root/cka-overkill-17/check.py
+```
+
+The Killercoda **CHECK** button evaluates Tasks 10–13. Review any failed requirement before ending the disposable session.
+
+This simulation is a practice resource, not an official CKA examination.

@@ -1,47 +1,42 @@
-# CKA OVERKILL — BLOQUE 10–13
+# CKA OVERKILL — BLOCK 3 · QUESTIONS 10–13
 
-**4 incidentes · 24 puntos · ~44 minutos**.
+**4 practical tasks · 24 points · 44-minute suggested time**
 
-Antes de empezar: `cat /tmp/cka-overkill-state` tiene que indicar `READY`. En caso de error revisá `/tmp/cka-overkill-setup.log`.
+## General instructions
 
-**Reglas:** se permite consultar documentación oficial, `kubectl`, `helm`, `kubeadm`, logs y herramientas Linux; NO `kubeadm reset`, NO alterar etcd/kube-apiserver, NO borrar namespaces, NO desactivar admission, NO cambiar las cuotas, NO destruir datos persistentes.
+Run `cat /tmp/cka-overkill-state` on `controlplane`; the output must be `READY`. If setup fails, inspect `/tmp/cka-overkill-setup.log`.
 
-Las fallas son intencionales e independientes. Podés resolver las preguntas en cualquier orden, excepto el incidente 17, que se activa al final.
+The cluster is deliberately misconfigured and is **disposable**. You may consult official Kubernetes documentation, `kubectl`, `helm`, `kubeadm`, and Linux diagnostic tools.
 
----
+**Restrictions for all tasks:** Do not use `kubeadm reset`, change etcd or kube-apiserver, delete namespaces, bypass admission control, modify resource quotas, or destroy persistent data. Additional restrictions are specified per task.
 
-## 10 — DNS de cliente y Service headless · 5 puntos · 9 min
-
-- **Namespace:** `overkill-dns`. StatefulSet `cache`, Service `cache-headless`, Pod `dns-client`.
-- Desde `dns-client` debe resolverse `cache-0.cache-headless.overkill-dns.svc.cluster.local`.
-- El Service debe seguir siendo headless (`clusterIP: None`) y seleccionar el Pod correcto.
-- Repará el DNS del cliente sin cambiar CoreDNS global ni Service `kube-dns`. Podés recrear `dns-client`, no StatefulSet `cache`.
-
-## 11 — Rescate de datos persistentes · 8 puntos · 14 min
-
-- **Namespace:** `overkill-storage`. PV `overkill-record-pv`, PVC `record-pvc`, Deployment `record`.
-- PVC debe vincularse al PV existente: **1Gi**, **RWO**, StorageClass **`manual`**, reclaim **`Retain`**.
-- Deployment `record`: **1 réplica disponible**, imagen **`busybox:1.36`**, volumen montado en `/data`.
-- El archivo `/data/record.txt` tiene que conservar `KEEP-OVERKILL-RECORD`.
-- No borres PV ni sobrescribas los datos ni cambies imagen/política de reclaim. Solo está permitido recrear el PVC si necesitás corregir campos inmutables.
-
-## 12 — Gateway API: tres rutas y precedencia · 6 puntos · 12 min
-
-- **Namespace:** `overkill-gateway`. Archivo `/root/cka-overkill-17/fixtures/httproute.yaml`.
-- Configurá `HTTPRoute` **`edge-routes`**, asociado al Gateway **`edge`**, listener **`http`**, host **`app.overkill.test`**.
-- PathPrefix **`/api/admin`** + header exacto **`x-team: ops`** → Service **`admin:9090`**.
-- PathPrefix **`/api`** → Service **`api:8080`**.
-- PathPrefix **`/`** → Service **`web:80`**.
-- No modifiques los Services ni reemplaces con Ingress. Si falta controller, entregá el manifiesto correcto y documentá que no pudiste verificar tráfico real.
-
-## 13 — Ingress + TLS + path routing · 5 puntos · 9 min
-
-- **Namespace:** `overkill-ingress`. Ingress `console`, Secret TLS `console-tls`, Services `ui` y `api`.
-- Host `console.overkill.test`, `ingressClassName: nginx`, TLS usando `console-tls`.
-- PathPrefix **`/api`** → **`api:8080`**; PathPrefix **`/`** → **`ui:80`**.
-- No cambies imágenes. Si no hay Ingress Controller, validá el recurso a nivel API y no afirmes acceso externo.
+Tasks can be solved in any order except **Task 17, which must be activated last**. This is a practice evaluation, not an official CKA exam.
 
 ---
 
-Progreso local: `python3 /root/cka-overkill-17/check.py`.
-El botón CHECK de este escenario verifica solamente las preguntas del bloque.
+## 10 — Cluster DNS and headless Service · 5 points · 9 min
+
+In `overkill-dns`, repair the DNS behavior of Pod `dns-client` and existing headless Service `cache-headless` for StatefulSet `cache`. A lookup from `dns-client` must resolve `cache-0.cache-headless.overkill-dns.svc.cluster.local`. Preserve `clusterIP: None` and ensure the Service selects the correct Pods. You may recreate `dns-client`, but not the `cache` StatefulSet. Do not modify cluster-wide CoreDNS or Service `kube-dns`.
+
+---
+
+## 11 — Persistent storage and data preservation · 8 points · 14 min
+
+In `overkill-storage`, bind PVC `record-pvc` to existing PV `overkill-record-pv` using **1Gi**, **ReadWriteOnce**, StorageClass `manual`, with PV reclaim policy `Retain`. Deployment `record` must have **1 available replica** of `busybox:1.36`, mounting the volume at `/data`. File `/data/record.txt` must remain readable and contain `KEEP-OVERKILL-RECORD`. Do not delete the PV, erase existing data, change the image or reclaim policy. Recreating the PVC is allowed only if immutable fields require it.
+
+---
+
+## 12 — Gateway API HTTPRoute matching · 6 points · 12 min
+
+Repair HTTPRoute `edge-routes` in `overkill-gateway` using `/root/cka-overkill-17/fixtures/httproute.yaml`. Associate it with Gateway `edge`, listener `http`, hostname `app.overkill.test`. Route path prefix `/api/admin` **with exact header `x-team: ops`** to Service `admin:9090`; `/api` to `api:8080`; and `/` to `web:80`. Apply the repaired route; do not change the backend Services or replace it with Ingress. If no Gateway controller is installed, verify the API object without claiming successful live traffic routing.
+
+---
+
+## 13 — TLS Ingress with multiple paths · 5 points · 9 min
+
+In namespace `overkill-ingress`, repair Ingress `console` for host `console.overkill.test` using `ingressClassName: nginx` and existing TLS Secret `console-tls`. Prefix `/api` must route to Service `api`, port **8080**; prefix `/` to Service `ui`, port **80**. Preserve application images and TLS material. If there is no Ingress controller, verify the API configuration without claiming external HTTP access.
+
+---
+
+Progress: `python3 /root/cka-overkill-17/check.py`.
+The Killercoda **CHECK** button verifies only Tasks 10–13.

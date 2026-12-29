@@ -1,6 +1,6 @@
 {
-  "title": "CKA Overkill | Bloque 2 | 06-09",
-  "description": "4 casos, 25 puntos, 47 minutos; troubleshooting multicapas",
+  "title": "CKA Overkill | Block 2 | 06-09",
+  "description": "4 tasks, 25 points, 47 minutes; multi-layer Kubernetes troubleshooting",
   "details": {
     "intro": {
       "text": "intro.md",

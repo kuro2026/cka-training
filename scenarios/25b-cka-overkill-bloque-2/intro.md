@@ -1,11 +1,23 @@
-# CKA Overkill — Bloque 2
+# CKA Overkill — Block 2
 
-**4 preguntas · 25 puntos · 47 minutos**
+**4 tasks · 25 points · 47 minutes**
 
-El entorno se prepara automáticamente. Comprobá `cat /tmp/cka-overkill-state`: tiene que decir `READY` antes de empezar.
-En caso de `FAILED`, examiná `/tmp/cka-overkill-setup.log`.
+This is a timed, hands-on Kubernetes troubleshooting simulation. The practice environment intentionally contains several independent faults.
 
-Clúster descartable: estas tareas generan fallas deliberadas. No ejecutar en producción.
-Las 17 consignas detalladas también se encuentran en `/root/cka-overkill-17/EXAMEN.md`.
+## Before you begin
 
-Este escenario no fue probado de punta a punta en Killercoda; la disponibilidad de Gateway/Ingress/controllers y enforcement NetworkPolicy depende del entorno.
+On node `controlplane`, run:
+
+```bash
+cat /tmp/cka-overkill-state
+```
+
+It must print `READY`. If it prints `FAILED`, inspect `/tmp/cka-overkill-setup.log` before beginning.
+
+**Scope:** Tasks 06–09. The complete English exam reference is available at `/root/cka-overkill-17/EXAMEN.md` when the repository can be reached during initialization.
+
+**Safety:** Use only a disposable kubeadm practice cluster. These scenarios deliberately damage workload and, in Task 17, control-plane configuration.
+
+**Environment limitations:** Some Gateway API, Ingress, HPA, or NetworkPolicy checks may require components not installed on this Killercoda image. Follow each question's stated validation criteria rather than assuming live traffic is testable.
+
+**Validation:** CHECK is a training rubric; full end-to-end compatibility with every Killercoda environment has not been verified.

@@ -1,6 +1,6 @@
 {
-  "title": "CKA Overkill | Simulacro completo | 01-17",
-  "description": "17 casos, 100 puntos, 150 minutos; troubleshooting multicapas",
+  "title": "CKA Overkill | Full Exam Simulation | 01-17",
+  "description": "17 tasks, 100 points, 150 minutes; multi-layer Kubernetes troubleshooting",
   "details": {
     "intro": {
       "text": "intro.md",
